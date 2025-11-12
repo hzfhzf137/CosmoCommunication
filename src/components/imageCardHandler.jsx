@@ -7,7 +7,7 @@ import image4 from '../assets/images/imageCreation5.jpg';
 import image5 from '../assets/images/imageCreation6.jpg';
 import image6 from '../assets/images/imageCreation1.jpg';
 import image7 from '../assets/images/imageCreation7.jpg';
-import image8 from '../assets/images/imageCreation8.jfif';
+import image8 from '../assets/images/imageCreation8.jpg';
 
 const ImageCardHandler = () => {
   const [selectedImage, setSelectedImage] = useState(null);
