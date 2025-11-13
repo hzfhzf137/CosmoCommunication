@@ -13,12 +13,12 @@ const ClientCardHolder = () => {
   const containerRef = useRef(null);
 
   const clients = [
-    { logo: logo1, name: 'Child Protection Bureau' },
+    { logo: logo1, name: 'Child Protection Bureau Pakistan' },
     { logo: logo2, name: 'Dar-e-Arqam Schools' },
-    { logo: logo3, name: 'Punjab School' },
+    { logo: logo3, name: 'The Punjab School' },
     { logo: logo4, name: 'Al Khidmat Foundation' },
     { logo: logo5, name: 'The Manar College' },
-    { logo: logo6, name: 'NESPAK' },
+    { logo: logo6, name: 'NESPAK Housing Society' },
     { logo: logo7, name: 'Makkah Foundation' },
   ];
 
