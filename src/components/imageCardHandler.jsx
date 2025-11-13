@@ -8,6 +8,12 @@ import image5 from '../assets/images/imageCreation6.jpg';
 import image6 from '../assets/images/imageCreation1.jpg';
 import image7 from '../assets/images/imageCreation7.jpg';
 import image8 from '../assets/images/imageCreation8.jpg';
+import image9 from '../assets/images/imageCreation9.jpg';
+import image10 from '../assets/images/imageCreation10.jpg';
+import image11 from '../assets/images/imageCreation11.jpg';
+import image12 from '../assets/images/imageCreation12.jpg';
+
+
 
 const ImageCardHandler = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -23,6 +29,11 @@ const ImageCardHandler = () => {
     { id: 6, imageUrl: image6 },
     { id: 7, imageUrl: image7 },
     { id: 8, imageUrl: image8 },
+    { id: 9, imageUrl: image9 },
+    { id: 10, imageUrl: image10 },
+    { id: 11, imageUrl: image11 },
+    { id: 12, imageUrl: image12 },
+
   ];
 
   useEffect(() => {
