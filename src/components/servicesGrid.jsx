@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 // Sample service data
 const services = [
   { name: 'Annual Reports', color: 'bg-gray-200' },
-  { name: 'Black & White Copies', color: 'bg-gray-300' },
+  { name: 'TextBooks / WorkBooks ', color: 'bg-gray-300' },
   { name: 'Colour Copies', color: 'bg-indigo-300' },
   { name: 'Booklets', color: 'bg-blue-300' },
   { name: 'Brochures', color: 'bg-blue-200' },
