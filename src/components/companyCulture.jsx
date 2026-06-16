@@ -39,7 +39,7 @@ const CompanyCulture = () => {
         Company Culture
       </h2>
       <p
-        className={`text-sm md:text-base leading-relaxed text-gray-600 transition-opacity duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+        className={`text-sm md:text-base leading-relaxed text-justify text-gray-600 transition-opacity duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
       >
         At our core, we believe that your success is integral to our own. This guiding philosophy drives every aspect of our business. We are committed to delivering the highest quality products and services, ensuring they are on time and within budget. Our dedication extends to providing exceptional customer service each and every day, reinforcing our commitment to your success.
       </p>

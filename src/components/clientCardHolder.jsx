@@ -30,7 +30,7 @@ const ClientCardHolder = () => {
           observer.unobserve(entries[0].target);
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.1 }
     );
 
     if (containerRef.current) observer.observe(containerRef.current);

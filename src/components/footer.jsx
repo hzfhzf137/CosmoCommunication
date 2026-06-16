@@ -3,50 +3,94 @@ import { FaWhatsapp, FaInstagram, FaFacebook } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 w-screen py-8">
-      <div className="container mx-auto px-4 flex flex-col items-center">
-        {/* Text Section */}
-        <span 
-          className="text-gray-300 text-xs sm:text-sm md:text-base mb-4"
-          aria-label="Connect with us"
-        >
-          Connect with us through any of these platforms
-        </span>
+    <footer className="bg-gray-900 w-screen pt-12 pb-8">
+      <div className="container mx-auto px-6 sm:px-12">
 
-        {/* Social Media Links */}
-        <div className="flex space-x-4 mb-4">
-          <a 
-            href="https://api.whatsapp.com/send?phone=923008423278"
-            className="text-green-400 hover:text-green-500 transition-transform duration-300 transform hover:scale-110"
-            aria-label="Chat with us on WhatsApp"
-          >
-            <FaWhatsapp size={40} />
-          </a>
+        {/* ── Top row: brand + nav columns ── */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 pb-10 border-b border-gray-800">
 
-          <a 
-            href="https://www.instagram.com/cosmocommunication27"
-            className="text-pink-500 hover:text-pink-600 transition-transform duration-300 transform hover:scale-110"
-            aria-label="Follow us on Instagram"
-          >
-            <FaInstagram size={40} />
-          </a>
+          {/* Brand column */}
+          <div>
+            <p className="text-white font-bold text-base tracking-wide mb-2">
+              Cosmo Communication
+            </p>
+            <p className="text-gray-500 text-xs sm:text-sm leading-relaxed mb-4">
+              Premium offset printing and packaging manufacturer based in Lahore,
+              Pakistan. Exporting to the US, UK, UAE, and beyond since 1999.
+            </p>
+            <a
+              href="mailto:cosmo72@yahoo.com?subject=International%20Enquiry"
+              className="text-orange-400 hover:text-orange-300 text-xs sm:text-sm underline underline-offset-2 transition-colors duration-200"
+            >
+              cosmo72@yahoo.com
+            </a>
+          </div>
 
-          <a 
-            href="https://www.facebook.com/profile.php?id=61564328393848&mibextid=LQQJ4d"
-            className="text-blue-600 hover:text-blue-700 transition-transform duration-300 transform hover:scale-110"
-            aria-label="Follow us on Facebook"
-          >
-            <FaFacebook size={40} />
-          </a>
+          {/* Export info column */}
+          <div>
+            <p className="text-gray-400 text-xs font-semibold tracking-widest uppercase mb-3">
+              Export &amp; Logistics
+            </p>
+            <ul className="space-y-2 text-gray-500 text-xs sm:text-sm">
+              <li>Air Freight via DHL &amp; FedEx</li>
+              <li>Sea Freight via Karachi Port</li>
+              <li>FOB &amp; CIF Incoterms supported</li>
+              <li>Full customs documentation</li>
+              <li>Sample kits available globally</li>
+            </ul>
+          </div>
+
+          {/* Markets column */}
+          <div>
+            <p className="text-gray-400 text-xs font-semibold tracking-widest uppercase mb-3">
+              Markets We Serve
+            </p>
+            <ul className="space-y-2 text-gray-500 text-xs sm:text-sm">
+              <li>E-commerce brands (US, UK, UAE)</li>
+              <li>Independent &amp; self-publishing authors</li>
+              <li>Marketing &amp; creative agencies</li>
+              <li>Corporate procurement teams</li>
+              <li>Retail packaging buyers</li>
+            </ul>
+          </div>
         </div>
 
-        {/* Divider Line */}
-        <div className="w-full h-0.5 bg-gray-700 mb-4 mt-5"></div>
+        {/* ── Social row ── */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 pt-8">
+          <p className="text-gray-500 text-xs sm:text-sm">
+            Connect with us for project updates and production snapshots:
+          </p>
+          <div className="flex space-x-4">
+            <a
+              href="https://api.whatsapp.com/send?phone=923008423278"
+              className="text-green-400 hover:text-green-500 transition-transform duration-300 hover:scale-110"
+              aria-label="Chat on WhatsApp"
+            >
+              <FaWhatsapp size={34} />
+            </a>
+            <a
+              href="https://www.instagram.com/cosmocommunication27"
+              className="text-pink-500 hover:text-pink-400 transition-transform duration-300 hover:scale-110"
+              aria-label="Follow on Instagram"
+            >
+              <FaInstagram size={34} />
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61564328393848&mibextid=LQQJ4d"
+              className="text-blue-500 hover:text-blue-400 transition-transform duration-300 hover:scale-110"
+              aria-label="Follow on Facebook"
+            >
+              <FaFacebook size={34} />
+            </a>
+          </div>
+        </div>
 
-        {/* Copyright Section */}
-        <p className=" mt-5 text-gray-400 text-xs sm:text-sm md:text-base text-center">
-          © 2024 Cosmo Communication. All rights reserved.
-        </p>
+        {/* ── Copyright ── */}
+        <div className="mt-8 border-t border-gray-800 pt-6 text-center">
+          <p className="text-gray-600 text-xs sm:text-sm">
+            &copy; {new Date().getFullYear()} Cosmo Communication, Lahore, Pakistan. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );
