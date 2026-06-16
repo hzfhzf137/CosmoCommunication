@@ -79,11 +79,11 @@ const Navbar = () => {
 
     return (
         <header
-            className={`fixed top-0 left-0 w-full z-50    transition-all duration-300 ${
-                scrolled ? 'py-2' : 'py-4'
-            }`}
-        >
-            <nav className=" glass-card w-[90%] backdrop-blur-[5px] mx-auto flex items-center justify-between px-4 md:px-8">
+  className={`fixed top-5 left-0 w-full z-50 transition-all duration-300
+  ${scrolled ? 'py-1' : 'py-2'}
+  pt-[env(safe-area-inset-top)]`}
+>
+  <div className="glass-card mx-3 md:mx-auto md:w-[90%] flex items-center justify-between px-4 md:px-8">
 
                 {/* LOGO */}
                 <Link to="/">
@@ -131,7 +131,7 @@ const Navbar = () => {
                 >
                     <FaBars />
                 </button>
-            </nav>
+            </div>
 
             {/* MOBILE DRAWER */}
             {isOpen && (
