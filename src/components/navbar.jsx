@@ -1,142 +1,182 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { FaArrowUp, FaExpand, FaBars } from 'react-icons/fa';
+import { Link, useLocation } from 'react-router-dom';
+import { FaBars } from 'react-icons/fa';
 import cosmoLogo from '../assets/images/cosmoLogo.png';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const [activeSection, setActiveSection] = useState('/');
+    const location = useLocation();
 
-    const toggleMenu = () => {
-        setIsOpen(!isOpen);
-    };
+    const toggleMenu = () => setIsOpen(!isOpen);
+    const closeMenu = () => setIsOpen(false);
 
-    const closeMenu = () => {
-        setIsOpen(false);
-    };
-
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth',
-        });
-    };
-
-    const toggleFullscreen = () => {
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch((err) => {
-                alert(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
-            });
-        } else {
-            document.exitFullscreen();
-        }
-    };
-
+    /* ---------------------------
+       AUTO CLOSE ON ROUTE CHANGE
+    ----------------------------*/
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'visible';
-        }
+        closeMenu();
+    }, [location.pathname]);
 
-        return () => {
-            document.body.style.overflow = 'visible';
-        };
+    /* ---------------------------
+       BODY SCROLL LOCK (MOBILE)
+    ----------------------------*/
+    useEffect(() => {
+        document.body.style.overflow = isOpen ? 'hidden' : 'visible';
+        return () => (document.body.style.overflow = 'visible');
     }, [isOpen]);
 
+    /* ---------------------------
+       STICKY SHRINK NAVBAR
+    ----------------------------*/
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 50);
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    /* ---------------------------
+       SCROLL SPY (SECTION TRACKING)
+    ----------------------------*/
+    useEffect(() => {
+        const sections = document.querySelectorAll('section[id]');
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setActiveSection(entry.target.id);
+                    }
+                });
+            },
+            { threshold: 0.6 }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+
+        return () => observer.disconnect();
+    }, []);
+
+    /* ---------------------------
+       ACTIVE LINK STYLE
+    ----------------------------*/
+    const isActive = (path) => {
+        if (location.pathname === '/' && activeSection === path) return true;
+        return location.pathname === path;
+    };
+
+    const linkClass = (path) =>
+        `relative transition duration-300 ${
+            isActive(path) ? 'text-orange-400' : 'text-gray-300'
+        } after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px]
+        after:bg-orange-400 after:transition-all after:duration-300
+        ${isActive(path) ? 'after:w-full' : 'after:w-0 hover:after:w-full'}
+    `;
+
     return (
-        <header className="bg-black bg-opacity-50 pr-2 pl-2 fixed top-0 left-0 w-full z-50 shadow-lg">
-            <nav className="flex items-center justify-between p-2 sm:p-3 md:p-5">
-                <div className="flex items-center">
-                    <Link to="/" onClick={closeMenu}>
-                        <img
-                            src={cosmoLogo}
-                            alt="company logo"
-                            className="w-36 h-14 object-contain" // Increased logo size
-                        />
-                    </Link>
-                </div>
-                <div className="flex items-center space-x-4">
-                    <button
-                        onClick={scrollToTop}
-                        className="text-gray-400 text-lg sm:text-xl md:text-2xl pr-2 hover:text-white transition duration-300"
-                    >
-                        <FaArrowUp />
-                    </button>
-                    <button
-                        onClick={toggleFullscreen}
-                        className="hidden sm:block text-gray-400 text-lg sm:text-xl md:text-2xl pr-2 hover:text-white transition duration-300"
-                    >
-                        <FaExpand />
-                    </button>
-                    <button
-                        onClick={toggleMenu}
-                        className="text-gray-400 text-xl sm:text-2xl md:text-3xl hover:text-white transition duration-300"
-                    >
-                        <FaBars />
-                    </button>
-                </div>
+        <header
+            className={`fixed top-0 left-0 w-full z-50    transition-all duration-300 ${
+                scrolled ? 'py-2' : 'py-4'
+            }`}
+        >
+            <nav className=" glass-card w-[90%] backdrop-blur-[5px] mx-auto flex items-center justify-between px-4 md:px-8">
+
+                {/* LOGO */}
+                <Link to="/">
+                    <img
+                        src={cosmoLogo}
+                        alt="logo"
+                        className={`object-contain transition-all duration-300 ${
+                            scrolled ? 'w-28 h-10' : 'w-36 h-14'
+                        }`}
+                    />
+                </Link>
+
+                {/* DESKTOP NAV (RIGHT ALIGNED) */}
+                <ul className="hidden md:flex items-center space-x-8 text-sm md:text-base">
+
+                    <li>
+                        <Link to="/" className={linkClass('/')}>
+                            Home
+                        </Link>
+                    </li>
+
+                    <li>
+                        <Link to="/cosmo-communication" className={linkClass('/cosmo-communication')}>
+                            Cosmo Communication
+                        </Link>
+                    </li>
+
+                    <li>
+                        <Link to="/product-and-services" className={linkClass('/product-and-services')}>
+                            Product & Services
+                        </Link>
+                    </li>
+
+                    <li>
+                        <Link to="/contact-us" className={linkClass('/contact-us')}>
+                            Contact Us
+                        </Link>
+                    </li>
+                </ul>
+
+                {/* MOBILE MENU BUTTON */}
+                <button
+                    onClick={toggleMenu}
+                    className="md:hidden text-gray-300 text-2xl hover:text-white"
+                >
+                    <FaBars />
+                </button>
             </nav>
+
+            {/* MOBILE DRAWER */}
             {isOpen && (
                 <>
                     <div
-                        className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md z-40 transition duration-300 ease-in-out"
+                        className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md z-40"
                         onClick={closeMenu}
-                    ></div>
+                    />
+
                     <div
-                        className={`fixed top-0 right-0 w-64 md:w-80 h-full bg-gray-800 text-white p-5 z-50 transition-transform transform ${
-                            isOpen ? 'translate-x-0' : 'translate-x-full'
-                        }`}
+                        className="fixed top-0 right-0 w-64 h-screen bg-gray-900 text-white p-6 z-50 transition-transform"
                     >
                         <button
-                            onClick={toggleMenu}
-                            className="absolute top-5 right-5 text-2xl sm:text-3xl md:text-4xl text-white hover:text-gray-400 transition duration-300"
+                            onClick={closeMenu}
+                            className="absolute top-4 right-4 text-3xl"
                         >
                             &times;
                         </button>
-                        <div className="flex flex-col h-full justify-between">
-                            <ul className="mt-10 space-y-4 text-sm sm:text-base md:text-lg">
-                                <li>
-                                    <Link
-                                        to="/"
-                                        className="hover:text-gray-300 hover:border-b-2 hover:border-orange-500 transition duration-300"
-                                        onClick={closeMenu}
-                                    >
-                                        Home
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/cosmo-communication"
-                                        className="hover:text-gray-300 hover:border-b-2 hover:border-orange-500 transition duration-300"
-                                        onClick={closeMenu}
-                                    >
-                                        Cosmo Communication
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/product-and-services"
-                                        className="hover:text-gray-300 hover:border-b-2 hover:border-orange-500 transition duration-300"
-                                        onClick={closeMenu}
-                                    >
-                                        Product and Services
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/contact-us"
-                                        className="hover:text-gray-300 hover:border-b-2 hover:border-orange-500 transition duration-300"
-                                        onClick={closeMenu}
-                                    >
-                                        Contact Us
-                                    </Link>
-                                </li>
-                            </ul>
-                            <div className="text-xs sm:text-sm text-gray-500 border-t border-gray-700 pt-4">
-                                <p>Designed by Huzaifa Mahmood</p>
-                                <p>Email: <a href="mailto:hzfhzf137@gmail.com" className="hover:text-gray-400 transition duration-300">hzfhzf137@gmail.com</a></p>
-                            </div>
-                        </div>
+
+                        <ul className="mt-12 space-y-6 text-lg">
+
+                            <li>
+                                <Link to="/" onClick={closeMenu} className="hover:text-orange-400">
+                                    Home
+                                </Link>
+                            </li>
+
+                            <li>
+                                <Link to="/cosmo-communication" onClick={closeMenu} className="hover:text-orange-400">
+                                    Cosmo Communication
+                                </Link>
+                            </li>
+
+                            <li>
+                                <Link to="/product-and-services" onClick={closeMenu} className="hover:text-orange-400">
+                                    Product & Services
+                                </Link>
+                            </li>
+
+                            <li>
+                                <Link to="/contact-us" onClick={closeMenu} className="hover:text-orange-400">
+                                    Contact Us
+                                </Link>
+                            </li>
+                        </ul>
                     </div>
                 </>
             )}
