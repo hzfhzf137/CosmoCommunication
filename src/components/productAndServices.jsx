@@ -4,7 +4,6 @@ import Footer from './footer';
 import HeroSection from '../components/heroSection';
 import ServicesGrid from '../components/servicesGrid';
 import ClientCardHolder from './clientCardHolder';
-import YearsAndClients from './yearsAndClients';
 import PricingAdvantage from '../components/pricingAdvantage';
 
 const ProductAndServices = () => {
@@ -17,7 +16,6 @@ const ProductAndServices = () => {
       <HeroSection />
       <PricingAdvantage/>
       <ServicesGrid />
-      <YearsAndClients/>
       <ClientCardHolder/>
       <Footer />
     </div>

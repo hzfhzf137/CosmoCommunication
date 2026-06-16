@@ -5,7 +5,6 @@ import CeoImage from './ceoImage';
 import CompanyCulture from './companyCulture';
 import MissionStatment from './missionStatment';
 import ClientCardHolder from './clientCardHolder';
-import YearsAndClients from './yearsAndClients';
 import ServicesCardHandler from './servicesCardHandler';
 import Footer from './footer';
 
@@ -25,7 +24,6 @@ const CosmoCommunication = () => {
                 <MissionStatment />
             </div>
             <ServicesCardHandler/>
-            <YearsAndClients/>
             <ClientCardHolder/>
             <Footer />
         </React.Fragment>
