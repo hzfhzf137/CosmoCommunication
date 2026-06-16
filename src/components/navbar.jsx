@@ -70,87 +70,64 @@ const Navbar = () => {
     };
 
     const linkClass = (path) =>
-        `relative transition duration-300 ${
-            isActive(path) ? 'text-orange-400' : 'text-gray-300'
+        `relative transition duration-300 ${isActive(path) ? 'text-orange-400' : 'text-gray-300'
         } after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px]
         after:bg-orange-400 after:transition-all after:duration-300
         ${isActive(path) ? 'after:w-full' : 'after:w-0 hover:after:w-full'}
     `;
 
     return (
-        <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 pointer-events-none
-        ${scrolled ? 'pt-2 pb-1' : 'pt-5 pb-2'}
-        pt-[calc(env(safe-area-inset-top)+1.25rem)]`}
-    >
-        {/* ADDED: pointer-events-auto restores normal clicks to the actual navbar card */}
-        <div className="glass-card mx-3 md:mx-auto md:w-[90%] flex items-center justify-between px-4 md:px-8 pointer-events-auto">
-            
-            {/* LOGO */}
-            <Link to="/">
-                <img
-                    src={cosmoLogo}
-                    alt="logo"
-                    className={`object-contain transition-all duration-300 ${
-                        scrolled ? 'w-28 h-10' : 'w-36 h-14'
-                    }`}
-                />
-            </Link>
+        <header className="fixed top-0 left-0 w-full z-50 pointer-events-none">
+            {/* The outer margin wrapper */}
+            <div className={`w-full transition-all duration-300 ${scrolled ? 'mt-2' : 'mt-5'}`}>
 
-            {/* DESKTOP NAV */}
-            <ul className="hidden md:flex items-center space-x-8 text-sm md:text-base">
-                <li><Link to="/" className={linkClass('/')}>Home</Link></li>
-                <li><Link to="/cosmo-communication" className={linkClass('/cosmo-communication')}>Cosmo Communication</Link></li>
-                <li><Link to="/product-and-services" className={linkClass('/product-and-services')}>Product & Services</Link></li>
-                <li><Link to="/contact-us" className={linkClass('/contact-us')}>Contact Us</Link></li>
-            </ul>
+                {/* The glass card itself handles the safe area padding internal to its blur layer */}
+                <div className="glass-card mx-3 md:mx-auto md:w-[90%] flex items-center justify-between px-4 md:px-8 pointer-events-auto
+                pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 scrolled-padding"
+                    style={{
+                        paddingTop: scrolled ? 'calc(env(safe-area-inset-top) + 0.25rem)' : 'calc(env(safe-area-inset-top) + 0.75rem)',
+                        paddingBottom: scrolled ? '0.25rem' : '0.75rem'
+                    }}
+                >
+                    {/* LOGO */}
+                    <Link to="/">
+                        <img
+                            src={cosmoLogo}
+                            alt="logo"
+                            className={`object-contain transition-all duration-300 ${scrolled ? 'w-28 h-10' : 'w-36 h-14'
+                                }`}
+                        />
+                    </Link>
 
-            {/* MOBILE MENU BUTTON */}
-            <button
-                onClick={toggleMenu}
-                className="md:hidden text-gray-300 text-2xl hover:text-white"
-            >
-                <FaBars />
-            </button>
-        </div>
-        
-        {/* MOBILE DRAWER (Make sure pointer-events are active here too) */}
-        {isOpen && (
-            <div className="pointer-events-auto">
-                <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md z-40" onClick={closeMenu} />
-                <div className="fixed top-0 right-0 w-64 h-screen bg-gray-900 text-white p-6 z-50">
-                        <button
-                            onClick={closeMenu}
-                            className="absolute top-4 right-4 text-3xl"
-                        >
-                            &times;
-                        </button>
+                    {/* DESKTOP NAV */}
+                    <ul className="hidden md:flex items-center space-x-8 text-sm md:text-base">
+                        <li><Link to="/" className={linkClass('/')}>Home</Link></li>
+                        <li><Link to="/cosmo-communication" className={linkClass('/cosmo-communication')}>Cosmo Communication</Link></li>
+                        <li><Link to="/product-and-services" className={linkClass('/product-and-services')}>Product & Services</Link></li>
+                        <li><Link to="/contact-us" className={linkClass('/contact-us')}>Contact Us</Link></li>
+                    </ul>
 
+                    {/* MOBILE MENU BUTTON */}
+                    <button
+                        onClick={toggleMenu}
+                        className="md:hidden text-gray-300 text-2xl hover:text-white"
+                    >
+                        <FaBars />
+                    </button>
+                </div>
+            </div>
+
+            {/* MOBILE DRAWER */}
+            {isOpen && (
+                <div className="pointer-events-auto">
+                    <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md z-40" onClick={closeMenu} />
+                    <div className="fixed top-0 right-0 w-64 h-screen bg-gray-900 text-white p-6 z-50">
+                        <button onClick={closeMenu} className="absolute top-4 right-4 text-3xl">&times;</button>
                         <ul className="mt-12 space-y-6 text-lg">
-
-                            <li>
-                                <Link to="/" onClick={closeMenu} className="hover:text-orange-400">
-                                    Home
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link to="/cosmo-communication" onClick={closeMenu} className="hover:text-orange-400">
-                                    Cosmo Communication
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link to="/product-and-services" onClick={closeMenu} className="hover:text-orange-400">
-                                    Product & Services
-                                </Link>
-                            </li>
-
-                            <li>
-                                <Link to="/contact-us" onClick={closeMenu} className="hover:text-orange-400">
-                                    Contact Us
-                                </Link>
-                            </li>
+                            <li><Link to="/" onClick={closeMenu} className="hover:text-orange-400">Home</Link></li>
+                            <li><Link to="/cosmo-communication" onClick={closeMenu} className="hover:text-orange-400">Cosmo Communication</Link></li>
+                            <li><Link to="/product-and-services" onClick={closeMenu} className="hover:text-orange-400">Product & Services</Link></li>
+                            <li><Link to="/contact-us" onClick={closeMenu} className="hover:text-orange-400">Contact Us</Link></li>
                         </ul>
                     </div>
                 </div>

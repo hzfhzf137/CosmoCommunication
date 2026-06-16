@@ -37,30 +37,33 @@ a:hover {
   }
 }
 .glass-card {
-  @apply relative overflow-hidden rounded-[2.5rem];
+    @apply relative overflow-hidden rounded-[2.5rem];
 
-  /* CHANGE: Changed from transparent to an ultra-faint dark tint */
-  background: rgba(15, 23, 42, 0.01); 
+    /* Force a dark base layer color at a near-invisible opacity to override the canvas preference */
+    background-color: rgba(20, 20, 25, 0.02) !important;
 
-  /* CHANGE: Force Safari to isolate the backdrop filter inside the bounds */
-  background-clip: padding-box;
+    backdrop-filter: blur(5px) saturate(140%);
+    -webkit-backdrop-filter: blur(5px) saturate(140%);
+    
+    /* Force separate layer rendering and declare the changes to WebKit */
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    will-change: transform, padding;
 
-  backdrop-filter: blur(5px) saturate(140%);
-  -webkit-backdrop-filter: blur(5px) saturate(140%);
-  
-  /* Hardware acceleration layer tricks */
-  -webkit-transform: translate3d(0, 0, 0);
-  transform: translate3d(0, 0, 0);
+    border: 1px solid rgba(255, 255, 255, 0.18);
 
-  border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.60),
+      inset 1px 0 0 rgba(255, 255, 255, 0.14),
+      inset -1px 0 0 rgba(0, 0, 0, 0.06),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.10),
+      0 16px 48px rgba(0, 0, 0, 0.20),
+      0 4px 12px rgba(0, 0, 0, 0.10);
 
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.60),
-    inset 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset -1px 0 0 rgba(0, 0, 0, 0.06),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.10),
-    0 16px 48px rgba(0, 0, 0, 0.20),
-    0 4px 12px rgba(0, 0, 0, 0.10);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+/* Ensure the inline style padding shifts transition smoothly */
+.scrolled-padding {
+    transition: padding 0.3s ease;
 }
