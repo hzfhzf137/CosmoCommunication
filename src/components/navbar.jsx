@@ -79,11 +79,13 @@ const Navbar = () => {
 
     return (
         <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent backdrop-none
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 pointer-events-none
         ${scrolled ? 'pt-2 pb-1' : 'pt-5 pb-2'}
         pt-[calc(env(safe-area-inset-top)+1.25rem)]`}
     >
-        <div className="glass-card mx-3 md:mx-auto md:w-[90%] flex items-center justify-between px-4 md:px-8">
+        {/* ADDED: pointer-events-auto restores normal clicks to the actual navbar card */}
+        <div className="glass-card mx-3 md:mx-auto md:w-[90%] flex items-center justify-between px-4 md:px-8 pointer-events-auto">
+            
             {/* LOGO */}
             <Link to="/">
                 <img
@@ -95,54 +97,28 @@ const Navbar = () => {
                 />
             </Link>
 
-                {/* DESKTOP NAV (RIGHT ALIGNED) */}
-                <ul className="hidden md:flex items-center space-x-8 text-sm md:text-base">
+            {/* DESKTOP NAV */}
+            <ul className="hidden md:flex items-center space-x-8 text-sm md:text-base">
+                <li><Link to="/" className={linkClass('/')}>Home</Link></li>
+                <li><Link to="/cosmo-communication" className={linkClass('/cosmo-communication')}>Cosmo Communication</Link></li>
+                <li><Link to="/product-and-services" className={linkClass('/product-and-services')}>Product & Services</Link></li>
+                <li><Link to="/contact-us" className={linkClass('/contact-us')}>Contact Us</Link></li>
+            </ul>
 
-                    <li>
-                        <Link to="/" className={linkClass('/')}>
-                            Home
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/cosmo-communication" className={linkClass('/cosmo-communication')}>
-                            Cosmo Communication
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/product-and-services" className={linkClass('/product-and-services')}>
-                            Product & Services
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/contact-us" className={linkClass('/contact-us')}>
-                            Contact Us
-                        </Link>
-                    </li>
-                </ul>
-
-                {/* MOBILE MENU BUTTON */}
-                <button
-                    onClick={toggleMenu}
-                    className="md:hidden text-gray-300 text-2xl hover:text-white"
-                >
-                    <FaBars />
-                </button>
-            </div>
-
-            {/* MOBILE DRAWER */}
-            {isOpen && (
-                <>
-                    <div
-                        className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md z-40"
-                        onClick={closeMenu}
-                    />
-
-                    <div
-                        className="fixed top-0 right-0 w-64 h-screen bg-gray-900 text-white p-6 z-50 transition-transform"
-                    >
+            {/* MOBILE MENU BUTTON */}
+            <button
+                onClick={toggleMenu}
+                className="md:hidden text-gray-300 text-2xl hover:text-white"
+            >
+                <FaBars />
+            </button>
+        </div>
+        
+        {/* MOBILE DRAWER (Make sure pointer-events are active here too) */}
+        {isOpen && (
+            <div className="pointer-events-auto">
+                <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md z-40" onClick={closeMenu} />
+                <div className="fixed top-0 right-0 w-64 h-screen bg-gray-900 text-white p-6 z-50">
                         <button
                             onClick={closeMenu}
                             className="absolute top-4 right-4 text-3xl"
@@ -177,7 +153,7 @@ const Navbar = () => {
                             </li>
                         </ul>
                     </div>
-                </>
+                </div>
             )}
         </header>
     );
