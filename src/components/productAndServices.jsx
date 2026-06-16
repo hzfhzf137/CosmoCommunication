@@ -5,6 +5,7 @@ import HeroSection from '../components/heroSection';
 import ServicesGrid from '../components/servicesGrid';
 import ClientCardHolder from './clientCardHolder';
 import YearsAndClients from './yearsAndClients';
+import PricingAdvantage from '../components/pricingAdvantage';
 
 const ProductAndServices = () => {
   useEffect(() => {
@@ -14,6 +15,7 @@ const ProductAndServices = () => {
     <div>
       <Navbar />
       <HeroSection />
+      <PricingAdvantage/>
       <ServicesGrid />
       <YearsAndClients/>
       <ClientCardHolder/>

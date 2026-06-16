@@ -21,15 +21,15 @@ const Address = () => {
         </a>
       </p>
       <p className="mb-4">
-        <span className="font-semibold text-white">Cell Phone:</span>{' '}
+        <span className="font-semibold text-white">Whatsapp:</span>{' '}
         <a href="tel:+923008423278" className="underline text-gray-50 hover:text-gray-300">
-          03008423278
+          +923008423278
         </a>{' '}
       </p>
       <p className="mb-4">
         <span className="font-semibold text-white">Telephone:</span>{' '}
         <a href="tel:+924236283501" className="underline text-gray-50 hover:text-gray-300">
-          04236283501
+          +924236283501
         </a>
       </p>
     </div>

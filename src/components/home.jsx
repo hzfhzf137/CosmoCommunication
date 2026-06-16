@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import Navbar from '../components/navbar';
 import WeAreCosmo from '../components/weAreCosmo';
+import PricingAdvantage from './pricingAdvantage';
+import HowWeWork from './howWeWork';
 import LookOurCreation from '../components/lookOurCreation';
 import ImageCardHandler from '../components/imageCardHandler';
 import YearsAndClients from './yearsAndClients';
@@ -20,6 +22,8 @@ function Home() {
       <LookOurCreation />
       <ImageCardHandler />
       <YearsAndClients />
+      <PricingAdvantage />
+      <HowWeWork />
       <ClientCardHolder />
       <Footer />
     </React.Fragment>

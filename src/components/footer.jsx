@@ -18,12 +18,17 @@ const Footer = () => {
               Premium offset printing and packaging manufacturer based in Lahore,
               Pakistan. Exporting to the US, UK, UAE, and beyond since 1999.
             </p>
-            <a
-              href="mailto:cosmo72@yahoo.com?subject=International%20Enquiry"
-              className="text-orange-400 hover:text-orange-300 text-xs sm:text-sm underline underline-offset-2 transition-colors duration-200"
-            >
-              cosmo72@yahoo.com
-            </a>
+            <div className="mb-4">
+              <a
+                href="mailto:cosmo72@yahoo.com?subject=International%20Enquiry"
+                className="text-orange-400 hover:text-orange-300 text-xs sm:text-sm underline underline-offset-2 transition-colors duration-200 block mb-2"
+              >
+                cosmo72@yahoo.com
+              </a>
+              <p className="text-gray-400 text-xs sm:text-sm italic leading-snug">
+                Global Support: Operating across US Eastern, UK GMT, and UAE standard hours for rapid B2B communication.
+              </p>
+            </div>
           </div>
 
           {/* Export info column */}

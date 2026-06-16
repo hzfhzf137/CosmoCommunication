@@ -4,30 +4,30 @@ import React, { useEffect, useRef, useState } from 'react';
    SERVICE CATALOGUE  (international terminology)
 ───────────────────────────────────────────── */
 const services = [
-  { name: 'Custom Packaging & Rigid Mailer Boxes',       color: 'bg-orange-100' },
-  { name: 'Hardcover & Softcover Book Manufacturing',    color: 'bg-blue-100'   },
-  { name: 'Annual Reports & Corporate Publications',     color: 'bg-gray-200'   },
-  { name: 'Textbooks & Academic Workbooks',              color: 'bg-gray-300'   },
-  { name: 'Branded Brochures & Marketing Collateral',    color: 'bg-indigo-200' },
-  { name: 'Catalogues & Product Lookbooks',              color: 'bg-blue-200'   },
-  { name: 'Corporate Stationery Suites',                 color: 'bg-teal-200'   },
-  { name: 'Business Cards & Executive Cards',            color: 'bg-indigo-300' },
-  { name: 'Booklets & Saddle-Stitched Publications',     color: 'bg-blue-300'   },
-  { name: 'Calendars & Planner Printing',                color: 'bg-green-200'  },
-  { name: 'Carbonless NCR Books & Forms',                color: 'bg-yellow-200' },
-  { name: 'Corporate Gift Packaging',                    color: 'bg-pink-200'   },
-  { name: 'Custom Envelopes & Mailing Sleeves',          color: 'bg-emerald-200'},
-  { name: 'Flyers & Promotional Inserts',                color: 'bg-cyan-200'   },
-  { name: 'Labels & Product Stickers',                   color: 'bg-lime-200'   },
-  { name: 'Letterheads & Official Stationery',           color: 'bg-amber-200'  },
-  { name: 'Technical Manuals & Instruction Booklets',    color: 'bg-rose-200'   },
-  { name: 'Memo Pads & Notepads',                        color: 'bg-sky-200'    },
-  { name: 'Restaurant Menus & Hospitality Print',        color: 'bg-red-200'    },
-  { name: 'Newsletters & Internal Communications',       color: 'bg-blue-300'   },
-  { name: 'Posters & Large-Format Display Print',        color: 'bg-orange-300' },
-  { name: 'Paper Supplies & Bulk Stock',                 color: 'bg-yellow-300' },
-  { name: 'Personal Stationery & Invitations',           color: 'bg-teal-300'   },
-  { name: 'Coupons & Promotional Vouchers',              color: 'bg-purple-200' },
+  { name: 'Custom Packaging & Rigid Mailer Boxes', color: 'bg-orange-100' },
+  { name: 'Hardcover & Softcover Book Manufacturing', color: 'bg-blue-100' },
+  { name: 'Annual Reports & Corporate Publications', color: 'bg-gray-200' },
+  { name: 'Textbooks & Academic Workbooks', color: 'bg-gray-300' },
+  { name: 'Branded Brochures & Marketing Collateral', color: 'bg-indigo-200' },
+  { name: 'Catalogues & Product Lookbooks', color: 'bg-blue-200' },
+  { name: 'Corporate Stationery Suites', color: 'bg-teal-200' },
+  { name: 'Business Cards & Executive Cards', color: 'bg-indigo-300' },
+  { name: 'Booklets & Saddle-Stitched Publications', color: 'bg-blue-300' },
+  { name: 'Calendars & Planner Printing', color: 'bg-green-200' },
+  { name: 'Carbonless NCR Books & Forms', color: 'bg-yellow-200' },
+  { name: 'Corporate Gift Packaging', color: 'bg-pink-200' },
+  { name: 'Custom Envelopes & Mailing Sleeves', color: 'bg-emerald-200' },
+  { name: 'Flyers & Promotional Inserts', color: 'bg-cyan-200' },
+  { name: 'Labels & Product Stickers', color: 'bg-lime-200' },
+  { name: 'Letterheads & Official Stationery', color: 'bg-amber-200' },
+  { name: 'Technical Manuals & Instruction Booklets', color: 'bg-rose-200' },
+  { name: 'Memo Pads & Notepads', color: 'bg-sky-200' },
+  { name: 'Restaurant Menus & Hospitality Print', color: 'bg-red-200' },
+  { name: 'Newsletters & Internal Communications', color: 'bg-blue-300' },
+  { name: 'Posters & Large-Format Display Print', color: 'bg-orange-300' },
+  { name: 'Paper Supplies & Bulk Stock', color: 'bg-yellow-300' },
+  { name: 'Personal Stationery & Invitations', color: 'bg-teal-300' },
+  { name: 'Coupons & Promotional Vouchers', color: 'bg-purple-200' },
 ];
 
 /* ─────────────────────────────────────────────
@@ -124,15 +124,68 @@ const useReveal = (count) => {
    MAIN COMPONENT
 ───────────────────────────────────────────── */
 const ServicesGrid = () => {
-  const serviceReveal  = useReveal(services.length);
+  const serviceReveal = useReveal(services.length);
   const logisticsReveal = useReveal(logisticsChannels.length);
-  const artworkReveal  = useReveal(artworkSpecs.length);
+  const artworkReveal = useReveal(artworkSpecs.length);
 
   return (
     <>
       {/* ════════════════════════════════
           SECTION 1 — SERVICE CATALOGUE
       ════════════════════════════════ */}
+      <section className="w-screen py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <p className="text-orange-500 text-xs font-semibold tracking-widest uppercase mb-2">
+              Production Requirements
+            </p>
+
+
+            <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              Minimum Order Quantities
+            </h2>
+
+            <p className="text-gray-500 max-w-2xl mx-auto">
+              Our production lines are optimized for commercial manufacturing and
+              export orders.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="border rounded-xl p-6">
+              <h3 className="font-bold text-xl mb-2">
+                Packaging & Rigid Boxes
+              </h3>
+              <p className="text-orange-500 text-4xl font-bold">
+                500+
+              </p>
+              <p className="text-gray-500">Units MOQ</p>
+            </div>
+
+            <div className="border rounded-xl p-6">
+              <h3 className="font-bold text-xl mb-2">
+                Hardcover & Softcover Books
+              </h3>
+              <p className="text-orange-500 text-4xl font-bold">
+                250+
+              </p>
+              <p className="text-gray-500">Units MOQ</p>
+            </div>
+
+            <div className="border rounded-xl p-6">
+              <h3 className="font-bold text-xl mb-2">
+                Catalogs & Brochures
+              </h3>
+              <p className="text-orange-500 text-4xl font-bold">
+                1,000+
+              </p>
+              <p className="text-gray-500">Units MOQ</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
       <section className="w-screen py-16 bg-gray-50">
         <div className="px-6 sm:px-12 md:px-16 lg:px-24 mb-10 text-center">
           <p className="text-orange-500 text-xs font-semibold tracking-widest uppercase mb-2">
@@ -169,6 +222,58 @@ const ServicesGrid = () => {
       {/* ════════════════════════════════
           SECTION 2 — GLOBAL LOGISTICS
       ════════════════════════════════ */}
+      <section className="w-screen py-16 bg-gray-100">
+  <div className="max-w-6xl mx-auto px-6">
+
+
+<div className="text-center mb-12">
+  <p className="text-orange-500 text-xs font-semibold tracking-widest uppercase mb-2">
+    Production Infrastructure
+  </p>
+
+  <h2 className="text-3xl font-bold text-gray-900">
+    Manufacturing Capabilities
+  </h2>
+</div>
+
+<div className="grid md:grid-cols-2 gap-8">
+
+  <div className="bg-white p-6 rounded-xl shadow-sm">
+    <h3 className="font-bold text-xl mb-4">
+      Printing & Finishing
+    </h3>
+
+    <ul className="space-y-3 text-gray-600">
+      <li>✓ Heidelberg Offset Printing Presses</li>
+      <li>✓ High-Speed Digital Printing</li>
+      <li>✓ Spot UV Coating</li>
+      <li>✓ Foil Stamping</li>
+      <li>✓ Matte & Gloss Lamination</li>
+      <li>✓ Embossing & Debossing</li>
+    </ul>
+  </div>
+
+  <div className="bg-white p-6 rounded-xl shadow-sm">
+    <h3 className="font-bold text-xl mb-4">
+      Packaging & Binding
+    </h3>
+
+    <ul className="space-y-3 text-gray-600">
+      <li>✓ Automated Die-Cutting</li>
+      <li>✓ Rigid Box Manufacturing</li>
+      <li>✓ Hardcover Case Making</li>
+      <li>✓ Perfect Binding</li>
+      <li>✓ Saddle Stitching</li>
+      <li>✓ Export Packaging Preparation</li>
+    </ul>
+  </div>
+
+</div>
+
+
+  </div>
+</section>
+
       <section id="global-logistics" className="w-screen py-16 bg-gray-900 text-white">
         <div className="px-6 sm:px-12 md:px-16 lg:px-24">
 
@@ -236,7 +341,7 @@ const ServicesGrid = () => {
           SECTION 3 — ARTWORK GUIDELINES
       ════════════════════════════════ */}
       <section className="w-screen py-14 bg-white">
-        <center>  
+        <center>
 
           {/* Header */}
           <div className="max-w-3xl mb-10">
@@ -292,7 +397,7 @@ const ServicesGrid = () => {
               {' '}with the subject line <em>"Artwork Pre-Press Check"</em>.
             </p>
           </div>
-          </center>
+        </center>
       </section>
     </>
   );
