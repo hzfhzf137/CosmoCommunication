@@ -79,22 +79,21 @@ const Navbar = () => {
 
     return (
         <header
-  className={`fixed top-5 left-0 w-full z-50 transition-all duration-300
-  ${scrolled ? 'py-1' : 'py-2'}
-  pt-[env(safe-area-inset-top)]`}
->
-  <div className="glass-card mx-3 md:mx-auto md:w-[90%] flex items-center justify-between px-4 md:px-8">
-
-                {/* LOGO */}
-                <Link to="/">
-                    <img
-                        src={cosmoLogo}
-                        alt="logo"
-                        className={`object-contain transition-all duration-300 ${
-                            scrolled ? 'w-28 h-10' : 'w-36 h-14'
-                        }`}
-                    />
-                </Link>
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent backdrop-none
+        ${scrolled ? 'pt-2 pb-1' : 'pt-5 pb-2'}
+        pt-[calc(env(safe-area-inset-top)+1.25rem)]`}
+    >
+        <div className="glass-card mx-3 md:mx-auto md:w-[90%] flex items-center justify-between px-4 md:px-8">
+            {/* LOGO */}
+            <Link to="/">
+                <img
+                    src={cosmoLogo}
+                    alt="logo"
+                    className={`object-contain transition-all duration-300 ${
+                        scrolled ? 'w-28 h-10' : 'w-36 h-14'
+                    }`}
+                />
+            </Link>
 
                 {/* DESKTOP NAV (RIGHT ALIGNED) */}
                 <ul className="hidden md:flex items-center space-x-8 text-sm md:text-base">
