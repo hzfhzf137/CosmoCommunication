@@ -83,7 +83,7 @@ const Navbar = () => {
                 scrolled ? 'py-2' : 'py-4'
             }`}
         >
-            <nav className=" glass-card w-[90%] backdrop-blur-[5px] mx-auto flex items-center justify-between px-4 md:px-8">
+            <nav className="  w-[90%] backdrop-blur-[5px] mx-auto flex items-center justify-between px-4 md:px-8">
 
                 {/* LOGO */}
                 <Link to="/">
