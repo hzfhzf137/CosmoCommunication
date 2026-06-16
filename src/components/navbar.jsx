@@ -100,7 +100,7 @@ const Navbar = () => {
             {/* DESKTOP NAV */}
             <ul className="hidden md:flex items-center space-x-8 text-sm md:text-base">
                 <li><Link to="/" className={linkClass('/')}>Home</Link></li>
-                <li><Link to="/cosmo-communication" className={linkClass('/cosmo-communication')}>Cosmo Communication</Link></li>
+                <li><Link to="/about-us" className={linkClass('/about-us')}>About Us</Link></li>
                 <li><Link to="/product-and-services" className={linkClass('/product-and-services')}>Product & Services</Link></li>
                 <li><Link to="/contact-us" className={linkClass('/contact-us')}>Contact Us</Link></li>
             </ul>
@@ -135,8 +135,8 @@ const Navbar = () => {
                             </li>
 
                             <li>
-                                <Link to="/cosmo-communication" onClick={closeMenu} className="hover:text-orange-400">
-                                    Cosmo Communication
+                                <Link to="/about-us" onClick={closeMenu} className="hover:text-orange-400">
+                                    About Us
                                 </Link>
                             </li>
 

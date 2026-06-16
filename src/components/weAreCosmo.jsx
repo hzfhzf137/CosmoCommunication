@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import image1 from '../assets/images/machine1.jpg';
 import image2 from '../assets/images/machine2.jpg';
 import image3 from '../assets/images/machine3.jpg';
@@ -34,7 +35,7 @@ const WeAreCosmo = () => {
 
         {/* Eyebrow */}
         <p className="text-orange-400 text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase mb-5 animate-fade-in">
-          Lahore, Pakistan &nbsp;&middot;&nbsp; Export-Ready Since 1999
+          Export-Ready Since 1999
         </p>
 
         {/* Primary headline */}
@@ -45,24 +46,24 @@ const WeAreCosmo = () => {
 
         {/* Sub-headline */}
         <p className="text-base sm:text-lg md:text-xl text-gray-100 max-w-2xl leading-relaxed text-justify mb-8 animate-fade-in">
-          High-volume, cost-competitive production with world-class finishes — Spot UV,
-          Matte Lamination, and Foil Embossing — delivered to e-commerce brands,
-          independent publishers, and marketing agencies across the US, UK, and UAE.
+          High-volume, cost-competitive production with world-class finishes — delivered to e-commerce brands,
+          independent publishers, and marketing agencies across the World.
         </p>
 
         {/* Capability chips */}
         <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 animate-fade-in">
           {[
+            'Offset Printing',
             'Spot UV',
             'Matte Lamination',
-            'Foil Embossing',
-            'Rigid Mailer Boxes',
-            'Hardcover Book Manufacturing',
-            'FOB & CIF Incoterms',
+            'Custom Packaging',
+            'Corporate Stationery',
+            'Custom Boxes',
+            'Hardcover & Softcover Book Manufacturing',
           ].map((tag) => (
             <span
               key={tag}
-              className="border border-white/25 bg-white/10 backdrop-blur-sm text-white text-xs sm:text-sm px-4 py-1.5 rounded-full"
+              className=" glass-card text-white text-sm sm:text-base px-4 py-1.5 "
             >
               {tag}
             </span>
@@ -71,40 +72,21 @@ const WeAreCosmo = () => {
 
         {/* CTA row */}
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-in">
-          <a
-            href="mailto:cosmo72@yahoo.com?subject=Sample%20Kit%20Request"
-            className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3.5 rounded-lg shadow-lg transition-all duration-300 hover:scale-105 text-sm sm:text-base"
-          >
-            Request a Sample Kit
-          </a>
-          <a
-            href="#global-logistics"
+          <Link
+  to="/contact-us"
+  className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-10 py-4 rounded-lg shadow-xl transition-all duration-300 hover:scale-105 text-sm sm:text-base tracking-wide text-center inline-block"
+>
+  Request a Sample Kit
+</Link>
+          <Link
+            to="/product-and-services"
             className="border border-white/40 hover:border-white/80 bg-transparent text-white font-medium px-8 py-3.5 rounded-lg transition-all duration-300 text-sm sm:text-base"
           >
             View Shipping Options
-          </a>
+          </Link>
         </div>
       </div>
 
-      {/* ── Bottom category strip ── */}
-      <div className="absolute bottom-0 left-0 w-full bg-black/55 backdrop-blur-sm py-3 px-4">
-        <div className="flex flex-wrap justify-center gap-x-5 gap-y-1">
-          {[
-            'Offset Printing',
-            'Custom Packaging & Rigid Mailer Boxes',
-            'Hardcover & Softcover Book Manufacturing',
-            'Corporate Stationery',
-            'Graphic Design & Pre-Press',
-          ].map((item, i, arr) => (
-            <React.Fragment key={item}>
-              <span className="text-gray-100 text-xs sm:text-sm tracking-wide">{item}</span>
-              {i < arr.length - 1 && (
-                <span className="text-gray-600 hidden sm:inline">&middot;</span>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
     </div>
   );
 };

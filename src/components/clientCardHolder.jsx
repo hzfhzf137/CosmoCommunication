@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import ClientCard from '../components/clientCard';
 import logo1 from '../assets/images/childProtectionLogo.jpg';
 import logo2 from '../assets/images/dareArqamLogo.png';
@@ -9,9 +9,6 @@ import logo6 from '../assets/images/nespakLogo.png';
 import logo7 from '../assets/images/makkahFoundationLogo.jpg';
 
 const ClientCardHolder = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const containerRef = useRef(null);
-
   const clients = [
     { logo: logo1, name: 'Child Protection Bureau Pakistan' },
     { logo: logo2, name: 'Dar-e-Arqam Schools' },
@@ -22,31 +19,9 @@ const ClientCardHolder = () => {
     { logo: logo7, name: 'Makkah Foundation' },
   ];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entries[0].target);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (containerRef.current) observer.observe(containerRef.current);
-    return () => {
-      if (containerRef.current) observer.unobserve(containerRef.current);
-    };
-  }, []);
-
   return (
     <div className="bg-black pt-32 pb-28 w-screen">
-      <div
-        ref={containerRef}
-        className={`transition-opacity duration-1000 ${
-          isVisible ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
+      <div>
         <h2 className="text-white text-2xl sm:text-3xl font-bold text-center mb-10 tracking-wide">
           OUR PROMINENT CLIENTS
         </h2>
@@ -57,8 +32,7 @@ const ClientCardHolder = () => {
                 key={index}
                 logoUrl={client.logo}
                 name={client.name}
-                isVisible={isVisible}
-                delay={index * 150} // stagger animation delay
+                isVisible={true}
               />
             ))}
           </div>

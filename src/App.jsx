@@ -12,7 +12,7 @@ function App() {
       <Router>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/cosmo-communication" element={<CosmoCommunication />} />
+          <Route path="/about-us" element={<CosmoCommunication />} />
           <Route path="/product-and-services" element={<ProductAndServices />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="*" element={<Navigate to="/" />} /> {/* Redirects all unknown routes to home */}

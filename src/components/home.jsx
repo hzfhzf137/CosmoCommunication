@@ -5,7 +5,6 @@ import PricingAdvantage from './pricingAdvantage';
 import HowWeWork from './howWeWork';
 import LookOurCreation from '../components/lookOurCreation';
 import ImageCardHandler from '../components/imageCardHandler';
-import YearsAndClients from './yearsAndClients';
 import ClientCardHolder from '../components/clientCardHolder';
 import Footer from '../components/footer';
 import '../App.css';
@@ -21,7 +20,6 @@ function Home() {
       <WeAreCosmo />
       <LookOurCreation />
       <ImageCardHandler />
-      <YearsAndClients />
       <PricingAdvantage />
       <HowWeWork />
       <ClientCardHolder />
