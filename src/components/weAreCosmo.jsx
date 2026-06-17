@@ -1,9 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+<<<<<<< HEAD
 import image1 from '../../assets/machine11.png';
 import image2 from '../../assets/machine22.png';
 import image3 from '../../assets/machine33.png';
 import image4 from '../../assets/machine44.png';
+=======
+import image1 from '../assets/images/machine1.jpg';
+import image2 from '../assets/images/machine2.jpg';
+import image3 from '../assets/images/machine3.jpg';
+>>>>>>> 0f0338ad33395c49885542ef3cf3c28fb1cfd048
 
 const WeAreCosmo = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -78,11 +84,19 @@ const WeAreCosmo = () => {
         {/* CTA row */}
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-in">
           <Link
+<<<<<<< HEAD
             to="/contact-us"
             className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-10 py-4 rounded-lg shadow-xl transition-all duration-300 hover:scale-105 text-sm sm:text-base tracking-wide text-center inline-block"
           >
             Request a Sample Kit
           </Link>
+=======
+  to="/contact-us"
+  className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-10 py-4 rounded-lg shadow-xl transition-all duration-300 hover:scale-105 text-sm sm:text-base tracking-wide text-center inline-block"
+>
+  Request a Sample Kit
+</Link>
+>>>>>>> 0f0338ad33395c49885542ef3cf3c28fb1cfd048
           <Link
             to="/product-and-services"
             className="border border-white/40 hover:border-white/80 bg-transparent text-white font-medium px-8 py-3.5 rounded-lg transition-all duration-300 text-sm sm:text-base"
