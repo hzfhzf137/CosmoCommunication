@@ -45,7 +45,7 @@ const WeAreCosmo = () => {
 
         {/* Primary headline */}
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-5 animate-slide-in max-w-5xl">
-          Premium Print &amp; Packaging,{' '}
+          Premium Printing &amp; Packaging,{' '}
           <span className="text-orange-400">Manufactured for Global Markets</span>
         </h1>
 
