@@ -76,39 +76,41 @@ const Footer = () => {
 
         {/* ── Social row ── */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 pt-8">
-          <p className="text-gray-400 text-xs sm:text-sm">
-            Connect with us for project updates and production snapshots:
-          </p>
+  <p className="text-gray-400 text-xs sm:text-sm">
+    Connect with us for project updates and production snapshots:
+  </p>
 
-          <div className="flex space-x-4">
-            <a
-              href="https://api.whatsapp.com/send?phone=923008423278"
-              className="text-green-400 hover:text-green-500 transition-transform duration-300 hover:scale-110"
-              aria-label="Chat on WhatsApp"
-            >
-              <FaWhatsapp size={34} />
-            </a>
+  <div className="flex space-x-4">
+    <a
+      href="https://api.whatsapp.com/send?phone=923056719654"
+      className="flex items-center gap-2 text-green-400 hover:text-green-500 transition-transform duration-300 hover:scale-105 font-medium"
+      aria-label="Chat on WhatsApp"
+    >
+      <FaWhatsapp size={34} />
+      <span className="text-sm sm:text-base">WhatsApp</span>
+    </a>
 
-            <a
-              href="https://www.instagram.com/cosmocommunication27"
-              className="text-pink-500 hover:text-pink-400 transition-transform duration-300 hover:scale-110"
-              aria-label="Follow on Instagram"
-            >
-              <FaInstagram size={34} />
-            </a>
+    {/* <a
+      href="https://www.instagram.com/cosmocommunication27"
+      className="text-pink-500 hover:text-pink-400 transition-transform duration-300 hover:scale-110"
+      aria-label="Follow on Instagram"
+    >
+      <FaInstagram size={34} />
+    </a>
 
-            <a
-              href="https://www.facebook.com/profile.php?id=61564328393848&mibextid=LQQJ4d"
-              className="text-blue-500 hover:text-blue-400 transition-transform duration-300 hover:scale-110"
-              aria-label="Follow on Facebook"
-            >
-              <FaFacebook size={34} />
-            </a>
-          </div>
-        </div>
+    <a
+      href="https://www.facebook.com/profile.php?id=61564328393848&mibextid=LQQJ4d"
+      className="text-blue-500 hover:text-blue-400 transition-transform duration-300 hover:scale-110"
+      aria-label="Follow on Facebook"
+    >
+      <FaFacebook size={34} />
+    </a> 
+    */}
+  </div>
+</div>
 
         {/* ── Copyright */}
-        <div className="mt-8 border-t border-gray-800 pt-6 text-center">
+        <div className="mt-8 border-t border-gray-800 pt-6 text-center pointer-events-none">
           <p className="text-gray-400 text-xs sm:text-sm">
             &copy; {new Date().getFullYear()} Cosmo Communication, Lahore, Pakistan. All rights reserved.
           </p>

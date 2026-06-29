@@ -26,8 +26,8 @@ const Address = () => {
         </p>
         <p className="flex flex-col text-sm">
           <span className="text-orange-200 font-medium text-xs uppercase tracking-wider mb-0.5">WhatsApp</span>
-          <a href="https://wa.me/923008423278" className="text-base font-semibold hover:underline">
-            +92 300 8423278
+          <a href="https://wa.me/923056719654" className="text-base font-semibold hover:underline">
+            +92 305 671 9654
           </a>
         </p>
         <p className="flex flex-col text-sm">
