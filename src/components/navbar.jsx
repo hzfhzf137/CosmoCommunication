@@ -102,6 +102,7 @@ const Navbar = () => {
                 <li><Link to="/" className={linkClass('/')}>Home</Link></li>
                 <li><Link to="/about-us" className={linkClass('/about-us')}>About Us</Link></li>
                 <li><Link to="/product-and-services" className={linkClass('/product-and-services')}>Product & Services</Link></li>
+                <li><Link to="/blog" className={linkClass('/blog')}>Blog</Link></li>
                 <li><Link to="/contact-us" className={linkClass('/contact-us')}>Contact Us</Link></li>
             </ul>
 
@@ -143,6 +144,12 @@ const Navbar = () => {
                             <li>
                                 <Link to="/product-and-services" onClick={closeMenu} className="hover:text-orange-400">
                                     Product & Services
+                                </Link>
+                            </li>
+
+                            <li>
+                                <Link to="/blog" onClick={closeMenu} className="hover:text-orange-400">
+                                    Blog
                                 </Link>
                             </li>
 

@@ -1,0 +1,24 @@
+# Robots.txt for Cosmo Communication
+# Allow all search engines to crawl
+
+User-agent: *
+Allow: /
+Disallow: /node_modules/
+Disallow: /dist/
+Disallow: /build/
+Disallow: /*.js.map
+Disallow: /*.css.map
+
+# Specific directives for Google
+User-agent: Googlebot
+Allow: /
+
+# Specific directives for Bing
+User-agent: Bingbot
+Allow: /
+
+# Sitemap location
+Sitemap: https://cosmocommunication.com/sitemap.xml
+
+# Crawl delay (optional - set to prevent server overload)
+Crawl-delay: 1
