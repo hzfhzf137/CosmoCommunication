@@ -1,12 +1,12 @@
 import { useMemo, useEffect } from 'react';
 import ClientCard from '../components/clientCard';
-import logo1 from '../assets/images/optimized_childProtectionLogo.jpg?w=200&h=200&format=webp';
-import logo2 from '../assets/images/optimized_dareArqamLogo.png?w=200&h=200&format=webp';
-import logo3 from '../assets/images/optimized_punjabSchoolLogo.png?w=200&h=200&format=webp';
-import logo4 from '../assets/images/optimized_alkhidmatLogo.png?w=200&h=200&format=webp';
-import logo5 from '../assets/images/optimized_manarCollegeLogo.jpg?w=200&h=200&format=webp';
-import logo6 from '../assets/images/optimized_nespakLogo.png?w=200&h=200&format=webp';
-import logo7 from '../assets/images/optimized_makkahFoundationLogo.jpg?w=200&h=200&format=webp';
+import logo1 from '../assets/images/optimized-webp/childProtectionLogo.webp';
+import logo2 from '../assets/images/optimized-webp/dareArqamLogo.webp';
+import logo3 from '../assets/images/punjabSchoolLogo.png';
+import logo4 from '../assets/images/optimized-webp/alKhidmatLogo.webp';
+import logo5 from '../assets/images/optimized-webp/manarCollegeLogo.webp';
+import logo6 from '../assets/images/optimized-webp/nespakLogo.webp';
+import logo7 from '../assets/images/optimized-webp/makkahFoundationLogo.webp';
 
 /**
  * Optimized Client Card Holder with Advanced Performance

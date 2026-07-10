@@ -1,17 +1,17 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import ImageCard from '../components/imageCard';
-import image1 from '../assets/images/imageCreation2.jpg';
-import image2 from '../assets/images/imageCreation3.jpg';
-import image3 from '../assets/images/imageCreation4.jpg';
-import image4 from '../assets/images/imageCreation5.jpg';
-import image5 from '../assets/images/imageCreation6.jpg';
-import image6 from '../assets/images/imageCreation1.jpg';
-import image7 from '../assets/images/imageCreation7.jpg';
-import image8 from '../assets/images/imageCreation8.jpg';
-import image9 from '../assets/images/imageCreation9.jpg';
-import image10 from '../assets/images/imageCreation10.jpg';
-import image11 from '../assets/images/imageCreation11.jpg';
-import image12 from '../assets/images/imageCreation12.jpg';
+import image1 from '../assets/images/optimized-webp/imageCreation2.webp';
+import image2 from '../assets/images/optimized-webp/imageCreation3.webp';
+import image3 from '../assets/images/optimized-webp/imageCreation4.webp';
+import image4 from '../assets/images/optimized-webp/imageCreation5.webp';
+import image5 from '../assets/images/optimized-webp/imageCreation6.webp';
+import image6 from '../assets/images/optimized-webp/imageCreation1.webp';
+import image7 from '../assets/images/optimized-webp/imageCreation7.webp';
+import image8 from '../assets/images/optimized-webp/imageCreation8.webp';
+import image9 from '../assets/images/optimized-webp/imageCreation9.webp';
+import image10 from '../assets/images/optimized-webp/imageCreation10.webp';
+import image11 from '../assets/images/optimized-webp/imageCreation11.webp';
+import image12 from '../assets/images/optimized-webp/imageCreation12.webp';
 
 
 

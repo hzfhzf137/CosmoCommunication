@@ -1,5 +1,5 @@
-import React, { useRef, useEffect, useState } from 'react';
-import ceoImg from '../assets/images/ceoImg.jpg';
+import { useRef, useEffect, useState } from 'react';
+import ceoImg from '../assets/images/optimized-webp/ceoImg.webp';
 
 const CeoImage = () => {
   const [isVisible, setIsVisible] = useState(false);

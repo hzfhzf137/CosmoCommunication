@@ -20,7 +20,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import util from 'util';
+import process from 'process';
 import { fileURLToPath } from 'url';
 
 // Colored console output

@@ -1,9 +1,9 @@
-import React, { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import ServicesCard from './servicesCard';
-import conceptAndDesign    from '../assets/images/conceptAndDesign.jfif';
-import bindingAndPackaging from '../assets/images/bindingAndPackaging.jpg';
-import binding             from '../assets/images/binding.png';
-import printing            from '../assets/images/printing.jpg';
+import conceptAndDesign    from '../assets/images/optimized-webp/conceptAndDesign.webp';
+import bindingAndPackaging from '../assets/images/optimized-webp/bindingAndPackaging.webp';
+import binding             from '../assets/images/optimized-webp/binding.webp';
+import printing            from '../assets/images/optimized-webp/printing.webp';
 
 const ServicesCardHandler = () => {
   const [visibleCards, setVisibleCards] = useState({});
