@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaBars } from 'react-icons/fa';
 import cosmoLogo from '../assets/images/cosmoLogo.png';
@@ -110,6 +110,8 @@ const Navbar = () => {
             <button
                 onClick={toggleMenu}
                 className="md:hidden text-gray-300 text-2xl hover:text-white"
+                aria-label="Toggle navigation menu"
+                aria-expanded={isOpen}
             >
                 <FaBars />
             </button>
@@ -123,6 +125,7 @@ const Navbar = () => {
                         <button
                             onClick={closeMenu}
                             className="absolute top-4 right-4 text-3xl"
+                            aria-label="Close navigation menu"
                         >
                             &times;
                         </button>

@@ -7,6 +7,7 @@ import CosmoCommunication from './components/cosmoCommunication.jsx';
 import ProductAndServices from './components/productAndServices.jsx';
 import ContactUs from './components/contactUs.jsx';
 import Blog from './components/blog.jsx';
+import AdminApp from './admin/AdminApp.jsx';
 
 function AppContent() {
   // This hook must be called inside Router to have access to location
@@ -19,6 +20,7 @@ function AppContent() {
       <Route path="/product-and-services" element={<ProductAndServices />} />
       <Route path="/contact-us" element={<ContactUs />} />
       <Route path="/blog" element={<Blog />} />
+      <Route path="/admin/*" element={<AdminApp />} />
       <Route path="*" element={<Navigate to="/" />} /> {/* Redirects all unknown routes to home */}
     </Routes>
   );
