@@ -1,4 +1,12 @@
-const API_URL = "https://cosmo-communication-backend.vercel.app/api" || "http://localhost:4000/api";
+import {
+  alcoholInventory,
+  cleanerInventory,
+  currentStock,
+  inkInventory,
+  laminationInventory,
+} from "./inventoryData.js";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 
 function getToken() {
   return sessionStorage.getItem("cosmo-admin-token");
@@ -50,4 +58,33 @@ export async function updateJob(id, job) {
 }
 export function deleteJob(id) {
   return request(`/jobs/${id}`, { method: "DELETE" });
+}
+
+export function normalizeInventory(inventory) {
+  const movements = inventory.movements || [];
+  const movementItems = (category) => movements.filter((item) => item.category === category).map((item) => [item.date, item.detail]);
+  const stock = { ink: [], consumables: [], finishing: [] };
+  (inventory.stockLevels || []).forEach((item) => stock[item.category]?.push({ ...item, id: item.id || item._id }));
+  return {
+    ink: { ...inkInventory, movements: movementItems("ink") },
+    cleaner: { ...cleanerInventory, movements: movementItems("cleaner") },
+    lamination: { ...laminationInventory, movements: movementItems("lamination") },
+    alcohol: { ...alcoholInventory, usage: movementItems("alcohol") },
+    stock: Object.keys(stock).some((key) => stock[key].length) ? stock : currentStock,
+  };
+}
+
+export async function getInventory() {
+  const result = await request("/inventory");
+  return { ...result, data: normalizeInventory(result.inventory) };
+}
+
+export async function addInventoryMovement(movement) {
+  const result = await request("/inventory/movements", { method: "POST", body: JSON.stringify(movement) });
+  return { ...result, data: normalizeInventory(result.inventory) };
+}
+
+export async function updateStockLevel(id, stock) {
+  const result = await request(`/inventory/stock/${id}`, { method: "PUT", body: JSON.stringify(stock) });
+  return { ...result, data: normalizeInventory(result.inventory) };
 }

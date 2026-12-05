@@ -6,7 +6,9 @@ import {
   FiCheckCircle,
   FiClock,
   FiGrid,
+  FiLayers,
   FiLogOut,
+  FiPackage,
   FiPlus,
   FiSettings,
   FiTool,
@@ -18,6 +20,8 @@ const navItems = [
   ["new-book", "Add new book", FiPlus],
   ["active-jobs", "Active jobs", FiClock],
   ["completed-jobs", "Completed jobs", FiCheckCircle],
+  ["inventory", "Inventory", FiPackage],
+  ["current-stock", "Current stock", FiLayers],
 ];
 const primary =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-orange-400 px-4 py-3 text-sm font-bold text-slate-900 shadow-lg shadow-orange-500/10 transition hover:bg-orange-300";
