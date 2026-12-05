@@ -3,7 +3,7 @@ import ClientCard from '../components/clientCard';
 import logo1 from '../assets/images/optimized-webp/childProtectionLogo.webp';
 import logo2 from '../assets/images/optimized-webp/dareArqamLogo.webp';
 import logo3 from '../assets/images/punjabSchoolLogo.png';
-import logo4 from '../assets/images/optimized-webp/alKhidmatLogo.webp';
+import logo4 from '../assets/images/optimized-webp/alkhidmatLogo.webp';
 import logo5 from '../assets/images/optimized-webp/manarCollegeLogo.webp';
 import logo6 from '../assets/images/optimized-webp/nespakLogo.webp';
 import logo7 from '../assets/images/optimized-webp/makkahFoundationLogo.webp';
