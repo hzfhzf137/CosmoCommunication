@@ -9,6 +9,7 @@ import ClientCardHolder from '../components/clientCardHolder';
 import Footer from '../components/footer';
 import '../App.css';
 
+
 function Home() {
   useEffect(() => {
     window.scrollTo(0, 0);
