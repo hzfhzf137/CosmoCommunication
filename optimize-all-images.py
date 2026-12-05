@@ -10,6 +10,8 @@ from pathlib import Path
 from PIL import Image
 import sys
 
+import utils.transport
+import utils.session
 # Colors
 class C:
     RESET = '\033[0m'
