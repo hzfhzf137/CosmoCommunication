@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import ImageCard from '../components/imageCard';
 import image1 from '../assets/images/optimized-webp/imageCreation2.webp';
-import image2 from '../assets/images/optimized-webp/imageCreation3.webp';
+import image2 from '../assets/images/optimized-webp/imagecreation3.webp';
 import image3 from '../assets/images/optimized-webp/imageCreation4.webp';
 import image4 from '../assets/images/optimized-webp/imageCreation5.webp';
 import image5 from '../assets/images/optimized-webp/imageCreation6.webp';
