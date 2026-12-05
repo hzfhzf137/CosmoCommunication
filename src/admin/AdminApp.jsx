@@ -4,6 +4,8 @@ import AdminLogin from "./AdminAuth.jsx";
 import AdminShell, { Dashboard } from "./AdminShell.jsx";
 import { EditBook, NewBook } from "./AdminForms.jsx";
 import { JobList } from "./AdminJobs.jsx";
+import InventoryPage from "./InventoryPage.jsx";
+import CurrentStockPage from "./CurrentStockPage.jsx";
 import {
   createJob,
   deleteJob,
@@ -143,6 +145,8 @@ function AdminRoutes() {
             />
           }
         />
+        <Route path="inventory" element={<InventoryPage />} />
+        <Route path="current-stock" element={<CurrentStockPage />} />
       </Routes>
     </AdminShell>
   );
