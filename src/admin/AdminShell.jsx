@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   FiBookOpen,
+  FiClipboard,
   FiCheckCircle,
   FiClock,
   FiGrid,
@@ -13,6 +14,8 @@ import {
   FiSettings,
   FiTool,
   FiTruck,
+  FiDollarSign,
+  FiUsers,
 } from "react-icons/fi";
 
 const navItems = [
@@ -22,6 +25,9 @@ const navItems = [
   ["completed-jobs", "Completed jobs", FiCheckCircle],
   ["inventory", "Inventory", FiPackage],
   ["current-stock", "Current stock", FiLayers],
+  ["employees", "Employees", FiUsers],
+  ["salary", "Salary", FiDollarSign],
+  ["salary-records", "Salary records", FiClipboard],
 ];
 const primary =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-orange-400 px-4 py-3 text-sm font-bold text-slate-900 shadow-lg shadow-orange-500/10 transition hover:bg-orange-300";
@@ -229,7 +235,7 @@ export default function AdminShell({ children }) {
   return (
     <div className="min-h-screen bg-[#0b111d] text-[#f2f5fa]">
       <aside
-        className={`fixed inset-y-0 left-0 z-30 w-64 border-r border-slate-800 bg-[#090f19] p-5 transition-transform lg:translate-x-0 ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-30 w-64 border-r border-slate-800 bg-[#090f19] p-5 transition-transform lg:translate-x-0 print:hidden ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-center gap-3 border-b border-slate-800 pb-6">
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-orange-300 to-orange-500 font-bold text-slate-900">
@@ -269,8 +275,8 @@ export default function AdminShell({ children }) {
           </button>
         </div>
       </aside>
-      <main className="min-h-screen lg:pl-64">
-        <header className="flex items-center justify-between border-b border-slate-800 bg-[#0d1523] px-5 py-5 lg:px-8">
+      <main className="min-h-screen lg:pl-64 print:pl-0">
+        <header className="flex items-center justify-between border-b border-slate-800 bg-[#0d1523] px-5 py-5 lg:px-8 print:hidden">
           <button
             className="text-2xl text-slate-300 lg:hidden"
             onClick={() => setMobileNav(!mobileNav)}

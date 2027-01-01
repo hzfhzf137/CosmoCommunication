@@ -1,0 +1,11 @@
+/* eslint-disable react/prop-types */
+import { useState } from "react";
+
+const inputClass = "mt-2 w-full rounded-lg border border-slate-700 bg-[#0d1624] px-3 py-3 text-sm text-slate-100 outline-none transition focus:border-orange-400";
+
+export default function EmployeeForm({ onSave, saving = false }) {
+  const [form, setForm] = useState({ name: "", machine: "2 Color", salary: "", role: "Machine man" });
+  const update = (event) => setForm({ ...form, [event.target.name]: event.target.value });
+  const submit = async (event) => { event.preventDefault(); if (!form.name.trim() || !form.salary) return; await onSave({ ...form, name: form.name.trim(), salary: Number(form.salary) }); setForm({ name: "", machine: "2 Color", salary: "", role: "Machine man" }); };
+  return <form className="rounded-2xl border border-slate-700/70 bg-[#111b2b] p-5 shadow-xl md:p-6" onSubmit={submit}><div className="mb-5"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-400">Employee setup</p><h2 className="mt-1 text-xl font-bold text-slate-100">Add a new employee</h2><p className="mt-2 text-sm text-slate-400">Add the employee details used for monthly salary calculations.</p></div><div className="grid gap-4 md:grid-cols-2"><label className="text-sm font-semibold text-slate-300">Employee name<input className={inputClass} name="name" value={form.name} onChange={update} placeholder="Full name" required /></label><label className="text-sm font-semibold text-slate-300">Monthly salary<input className={inputClass} name="salary" type="number" min="0" value={form.salary} onChange={update} placeholder="e.g. 45000" required /></label><label className="text-sm font-semibold text-slate-300">Machine<select className={inputClass} name="machine" value={form.machine} onChange={update}><option>2 Color</option><option>4 Color</option></select></label><label className="text-sm font-semibold text-slate-300">Role<select className={inputClass} name="role" value={form.role} onChange={update}><option>Machine man</option><option>Feeder man</option><option>Helper</option></select></label></div><button className="mt-6 rounded-lg bg-orange-400 px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-orange-300 disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={saving}>{saving ? "Saving..." : "Add employee"}</button></form>;
+}

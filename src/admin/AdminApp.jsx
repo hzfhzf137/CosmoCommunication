@@ -6,6 +6,9 @@ import { EditBook, NewBook } from "./AdminForms.jsx";
 import { JobList } from "./AdminJobs.jsx";
 import InventoryPage from "./InventoryPage.jsx";
 import CurrentStockPage from "./CurrentStockPage.jsx";
+import EmployeesPage from "./EmployeesPage.jsx";
+import SalaryPage from "./SalaryPage.jsx";
+import SalaryRecordsPage from "./SalaryRecordsPage.jsx";
 import {
   createJob,
   deleteJob,
@@ -147,6 +150,9 @@ function AdminRoutes() {
         />
         <Route path="inventory" element={<InventoryPage />} />
         <Route path="current-stock" element={<CurrentStockPage />} />
+        <Route path="employees" element={<EmployeesPage />} />
+        <Route path="salary" element={<SalaryPage />} />
+        <Route path="salary-records" element={<SalaryRecordsPage />} />
       </Routes>
     </AdminShell>
   );

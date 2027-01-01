@@ -4,12 +4,6 @@ import InkInventory from "./InkInventory.jsx";
 import CleanerInventory from "./CleanerInventory.jsx";
 import LaminationInventory from "./LaminationInventory.jsx";
 import AlcoholInventory from "./AlcoholInventory.jsx";
-import {
-  alcoholInventory,
-  cleanerInventory,
-  inkInventory,
-  laminationInventory,
-} from "./inventoryData.js";
 import { addInventoryMovement, getInventory } from "./api.js";
 
 const tabs = [
@@ -21,6 +15,7 @@ const tabs = [
 
 const fieldClass =
   "rounded-lg border border-slate-700 bg-[#0d1624] px-3 py-3 text-sm text-slate-100 outline-none transition focus:border-orange-400";
+const emptyInventory = { ink: { prices: [], movements: [] }, cleaner: { movements: [] }, lamination: { movements: [] }, alcohol: { usage: [] } };
 
 function InventoryEntryForm({ onAdd }) {
   const [form, setForm] = useState({ category: "ink", date: "", detail: "" });
@@ -45,7 +40,7 @@ function InventoryEntryForm({ onAdd }) {
           </p>
         </div>
         <span className="rounded-full bg-slate-900/40 px-3 py-1 text-xs text-orange-200">
-          Frontend only
+          Backend connected
         </span>
       </div>
       <div className="grid gap-3 md:grid-cols-[180px_180px_1fr_auto]">
@@ -64,7 +59,7 @@ function InventoryEntryForm({ onAdd }) {
 }
 
 export default function InventoryPage() {
-  const [inventory, setInventory] = useState({ ink: inkInventory, cleaner: cleanerInventory, lamination: laminationInventory, alcohol: alcoholInventory });
+  const [inventory, setInventory] = useState(emptyInventory);
   const [loadError, setLoadError] = useState("");
   useEffect(() => {
     getInventory().then((result) => setInventory(result.data)).catch((error) => setLoadError(error.message));
@@ -92,7 +87,7 @@ export default function InventoryPage() {
         <nav className="sticky top-0 z-10 mb-6 flex gap-2 overflow-x-auto rounded-xl border border-slate-700/70 bg-[#111b2b]/95 p-2 backdrop-blur" aria-label="Inventory sections">
           {tabs.map(([id, label]) => <a className="shrink-0 rounded-lg px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-orange-300" href={`#${id}`} key={id}>{label}</a>)}
         </nav>
-        {loadError && <p className="mb-5 rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{loadError}. Showing sample data until the backend inventory is available.</p>}
+        {loadError && <p className="mb-5 rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{loadError}. No sample data is being shown.</p>}
         <InventoryEntryForm onAdd={addEntry} />
         <div className="grid gap-5">
           <div id="ink"><InkInventory data={inventory.ink} /></div>
