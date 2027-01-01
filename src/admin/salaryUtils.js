@@ -6,7 +6,7 @@ export function calculateSalary(employee, inputs) {
   const advance = Number(inputs.advance) || 0;
   const dailySalary = salary / 30;
   const overtimeRate = dailySalary / 6;
-  const khoraiyanRate = employee.role === "Machine man" ? 300 : 250;
+  const khoraiyanRate = employee.role === "Machine man" ? 350 : 250;
   const overtimePay = overtimeHours * overtimeRate;
   const khoraiyanPay = khoraiyan * khoraiyanRate;
   const absentDeduction = absents * dailySalary;
